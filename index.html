@@ -560,7 +560,7 @@ room.addEventListener('click', e => {
   if (v) {
     room.querySelectorAll('video').forEach(x => x.pause());
     v.classList.add('playing');
-    v.insertAdjacentHTML('beforeend', `<video src="vid/${v.dataset.v}.mp4" poster="vid/${v.dataset.v}.jpg" controls autoplay playsinline preload="metadata"></video>`);
+    v.insertAdjacentHTML('beforeend', `<video src="vid/${v.dataset.v}.mp4" poster="vid/${v.dataset.v}.jpg" controls controlsList="nodownload" oncontextmenu="return false" autoplay playsinline preload="metadata"></video>`);
     v.querySelector('video').addEventListener('play', ev => room.querySelectorAll('video').forEach(x => x !== ev.target && x.pause()));
   }
 });
