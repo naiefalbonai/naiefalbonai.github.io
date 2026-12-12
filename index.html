@@ -166,6 +166,7 @@
   .kit b { display: block; margin-bottom: .5em; }
   .kit ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; direction: ltr; }
   html[dir="rtl"] .kit ul { justify-content: flex-end; }
+  html[dir="rtl"] .kit ul.loc { direction: rtl; justify-content: flex-start; }
   .kit li { border: 1px solid var(--line); background: var(--coal); padding: 3px 12px; font-size: clamp(13px, 2.3vh, 17px); }
   .s-kit h2 { font-size: clamp(30px, 6vh, 68px); }
 
@@ -419,7 +420,7 @@ document.getElementById('film').innerHTML = [
   // kit
   scene('none', 150, 's-kit', `<div class="center"><div class="label mono">${bi('Kit list', 'قائمة المعدّات')}</div>
     <h2>${bi('Tools', 'الأدوات')}</h2>
-    <div class="kit">${KIT.map((k, i) => `<div style="--i:${i}"><b class="mono label">${bi(k[0], k[1])}</b><ul>${k[2].map(x => `<li>${Array.isArray(x) ? bi(x[0], x[1]) : x}</li>`).join('')}</ul></div>`).join('')}</div></div>`),
+    <div class="kit">${KIT.map((k, i) => `<div style="--i:${i}"><b class="mono label">${bi(k[0], k[1])}</b><ul${Array.isArray(k[2][0]) ? ' class="loc"' : ''}>${k[2].map(x => `<li>${Array.isArray(x) ? bi(x[0], x[1]) : x}</li>`).join('')}</ul></div>`).join('')}</div></div>`),
   // the reel
   scene('reel', 300, 's-reel', `<div class="head"><div class="label mono">${bi(REEL.length + ' scenes · film, video, photography', REEL.length + ' مشهداً · أفلام، فيديو، تصوير')}</div><h2>${bi('The reel', 'الأعمال')}</h2></div>
     <div class="track" id="track">${REEL.map((r, i) => `<a class="fr" href="#${r[0]}"><div class="ph"><img src="img/c/${r[0]}.jpg" alt="${r[1]}"></div><div class="meta"><b>${r[1]}</b><i>${String(i + 1).padStart(2, '0')} · ${r[2]}</i></div></a>`).join('')}</div>
