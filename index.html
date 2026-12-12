@@ -347,7 +347,7 @@ const KIT = [
   ['Post-production', 'البوست برودكشن', ['DaVinci Resolve (edit, colour, Fusion)', 'Adobe Premiere Pro', 'After Effects', 'Final Cut Pro']],
   ['Design & imaging', 'التصميم والصورة', ['Adobe Photoshop', 'Lightroom']],
   ['Generative AI', 'الذكاء الاصطناعي التوليدي', ['Higgsfield', 'Magnific', 'Gemini / Nano Banana', 'ElevenLabs', 'Suno']],
-  ['Camera', 'الكاميرا', ['Canon R5', 'Lighting', 'Gimbal', 'Audio kits']],
+  ['Equipment', 'المعدّات', [['Cameras', 'كاميرات'], ['Stabilizers', 'مثبّتات حركة'], ['Lighting', 'إضاءة'], ['Audio', 'صوت']]],
 ];
 
 const REEL = WORK.map(w => [w.s, w.t, w.y]);   // the strip is built from work.js
@@ -419,7 +419,7 @@ document.getElementById('film').innerHTML = [
   // kit
   scene('none', 150, 's-kit', `<div class="center"><div class="label mono">${bi('Kit list', 'قائمة المعدّات')}</div>
     <h2>${bi('Tools', 'الأدوات')}</h2>
-    <div class="kit">${KIT.map((k, i) => `<div style="--i:${i}"><b class="mono label">${bi(k[0], k[1])}</b><ul>${k[2].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div>`),
+    <div class="kit">${KIT.map((k, i) => `<div style="--i:${i}"><b class="mono label">${bi(k[0], k[1])}</b><ul>${k[2].map(x => `<li>${Array.isArray(x) ? bi(x[0], x[1]) : x}</li>`).join('')}</ul></div>`).join('')}</div></div>`),
   // the reel
   scene('reel', 300, 's-reel', `<div class="head"><div class="label mono">${bi(REEL.length + ' scenes · film, video, photography', REEL.length + ' مشهداً · أفلام، فيديو، تصوير')}</div><h2>${bi('The reel', 'الأعمال')}</h2></div>
     <div class="track" id="track">${REEL.map((r, i) => `<a class="fr" href="#${r[0]}"><div class="ph"><img src="img/c/${r[0]}.jpg" alt="${r[1]}"></div><div class="meta"><b>${r[1]}</b><i>${String(i + 1).padStart(2, '0')} · ${r[2]}</i></div></a>`).join('')}</div>
